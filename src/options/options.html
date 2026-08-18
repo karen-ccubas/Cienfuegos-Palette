@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CIENFUEGOS Palette — settings</title>
+    <link rel="stylesheet" href="../popup/popup.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body class="page">
+    <main class="plate">
+      <p class="legend">CIENFUEGOS Palette — settings</p>
+
+      <section class="block">
+        <h1 class="block-title">What this can reach</h1>
+        <p class="block-body">
+          One frame of the tab you open it on, captured only after you click. It
+          holds no access to any site, injects no script into any page, and opens
+          no connection of any kind.
+        </p>
+        <p class="block-body">
+          It cannot read browser-internal pages, the extension gallery, or another
+          extension. That is a browser rule that applies to every extension. No
+          permission exists that would change it.
+        </p>
+        <dl class="facts">
+          <div class="fact">
+            <dt>Permissions</dt>
+            <dd>activeTab, storage</dd>
+          </div>
+          <div class="fact">
+            <dt>Host permissions</dt>
+            <dd>none</dd>
+          </div>
+          <div class="fact">
+            <dt>Content scripts</dt>
+            <dd>none</dd>
+          </div>
+          <div class="fact">
+            <dt>Network</dt>
+            <dd>none</dd>
+          </div>
+          <div class="fact">
+            <dt>Stored where</dt>
+            <dd>this device only</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="block">
+        <h2 class="block-title">Default notation</h2>
+        <p class="block-body">
+          Which notation is struck forward when the panel opens.
+        </p>
+        <div
+          class="choices"
+          id="formats"
+          role="radiogroup"
+          aria-label="Default notation"
+        ></div>
+      </section>
+
+      <section class="block">
+        <h2 class="block-title">Saved readings</h2>
+        <p class="block-body" id="history-count">No readings saved.</p>
+        <button class="action" id="clear" type="button">Clear saved readings</button>
+        <span class="feedback" id="feedback" role="status" aria-live="polite"></span>
+      </section>
+
+      <section class="block">
+        <h2 class="block-title">Keyboard</h2>
+        <dl class="facts">
+          <div class="fact">
+            <dt>Open</dt>
+            <dd>Alt+Shift+C</dd>
+          </div>
+          <div class="fact">
+            <dt>Move loupe</dt>
+            <dd>Arrow keys</dd>
+          </div>
+          <div class="fact">
+            <dt>Move by ten</dt>
+            <dd>Shift + arrow</dd>
+          </div>
+          <div class="fact">
+            <dt>Take reading</dt>
+            <dd>Enter</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="block">
+        <h2 class="block-title">Privacy</h2>
+        <p class="block-body">
+          The full policy ships inside this extension and opens without a network
+          connection.
+        </p>
+        <p class="block-body">
+          <a class="link" href="../legal/privacy.html">Read the privacy policy</a>
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

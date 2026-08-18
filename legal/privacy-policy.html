@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — CIENFUEGOS Palette</title>
+    <meta
+      name="description"
+      content="CIENFUEGOS Palette collects no data, transmits nothing, and stores everything locally."
+    />
+    <style>
+      /*
+        Self-contained by necessity: no fonts, stylesheets, scripts, or images
+        are loaded from anywhere. A privacy policy that phones out to a CDN to
+        render is making a claim it is simultaneously breaking.
+      */
+      :root {
+        color-scheme: light dark;
+        --ground: #e9e9ea;
+        --etch: #5f6368;
+        --body: #26282c;
+        --high: #0d0f12;
+        --mat: #d3d4d6;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ground: #16181b;
+          --etch: #90969d;
+          --body: #c4c8cd;
+          --high: #f4f3f0;
+          --mat: #24272b;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--ground);
+        color: var(--body);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          sans-serif;
+        font-size: 1rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        max-width: 68ch;
+        margin: 0 auto;
+        padding: 4rem 1.5rem 6rem;
+      }
+
+      .legend {
+        margin: 0 0 2.5rem;
+        font-size: 0.6875rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--etch);
+      }
+
+      h1 {
+        margin: 0 0 0.5rem;
+        font-size: 1.75rem;
+        letter-spacing: -0.02em;
+        color: var(--high);
+      }
+
+      h2 {
+        margin: 2.75rem 0 0.75rem;
+        font-size: 1.0625rem;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        color: var(--high);
+      }
+
+      p,
+      li {
+        margin: 0 0 1rem;
+        max-width: 68ch;
+      }
+
+      ul {
+        padding-left: 1.125rem;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.5rem;
+        font-size: 0.9375rem;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 0.5rem 0.75rem 0.5rem 0;
+        vertical-align: top;
+      }
+
+      th {
+        font-size: 0.6875rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 400;
+        color: var(--etch);
+      }
+
+      td:first-child {
+        color: var(--high);
+        white-space: nowrap;
+        padding-right: 1.5rem;
+      }
+
+      .meta {
+        color: var(--etch);
+        font-size: 0.9375rem;
+      }
+
+      .fill {
+        background: var(--mat);
+        padding: 0.0625rem 0.375rem;
+        font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
+        font-size: 0.875rem;
+      }
+
+      strong {
+        color: var(--high);
+        font-weight: 500;
+      }
+
+      ::selection {
+        background: var(--high);
+        color: var(--ground);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="legend">CIENFUEGOS Palette</p>
+
+      <h1>Privacy Policy</h1>
+      <p class="meta">
+        Last updated <span class="fill">17 August 2026</span> ·
+        Published by <span class="fill">Karen Contreras Cubas</span> ·
+        Contact <span class="fill">karenc.cubas@gmail.com</span>
+      </p>
+
+      <h2>Summary</h2>
+      <p>
+        This extension does not collect, transmit, sell, or share any data. It has
+        no server, opens no network connection, and contains no analytics or
+        tracking. Everything it stores stays on your device.
+      </p>
+      <p>
+        A copy of this policy also ships inside the extension itself and can be
+        read with no network connection.
+      </p>
+
+      <h2>What is stored, and where</h2>
+      <p>
+        The extension writes the following to your browser's local extension
+        storage. It never leaves your device and is not accessible to any website
+        you visit.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Saved readings</td>
+            <td>Up to 24 colour values, each with the time it was taken</td>
+          </tr>
+          <tr>
+            <td>Default notation</td>
+            <td>One of hex, rgb, hsl, oklch</td>
+          </tr>
+          <tr>
+            <td>First-run flag</td>
+            <td>Whether the introduction has been dismissed</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Browser-synchronised storage is deliberately <strong>not</strong> used.
+        Saved readings do not travel between your devices, because doing so would
+        require sending them off this one. The project's build fails if
+        synchronised storage appears anywhere in the source.
+      </p>
+
+      <h2>The captured frame</h2>
+      <p>
+        When you take a reading, the extension captures one image of the visible
+        area of the tab you invoked it on. That image is held in memory only, for
+        as long as the panel is open. It is never written to storage, never
+        transmitted, and is discarded when the panel closes.
+      </p>
+      <p>
+        The capture happens only after you click. The extension holds no standing
+        access to any site and injects no code into any page.
+      </p>
+
+      <h2>Purpose and legal basis</h2>
+      <p>
+        The stored items exist solely to make the tool work as described: to show
+        your recent readings, to remember your preferred notation, and to avoid
+        repeating the introduction. They are used for no other purpose.
+      </p>
+      <p>
+        Because no data is transmitted to or received by the publisher, the
+        publisher does not act as a data controller or processor of your
+        information under the UK GDPR or the EU GDPR. The data never leaves your
+        device and is under your control at all times.
+      </p>
+
+      <h2>Retention and deletion</h2>
+      <p>
+        Stored items persist on your device until you delete them. You can clear
+        all saved readings at any time from the extension's settings page.
+        Uninstalling the extension removes everything it has stored.
+      </p>
+
+      <h2>Third parties</h2>
+      <p>
+        There are none. The extension contains no third-party libraries, no
+        software development kits, no fonts or assets loaded from other origins,
+        and no advertising, analytics, or crash-reporting services. Nothing is
+        shared with anyone, because nothing is transmitted at all.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        Data-protection law gives you rights of access, rectification, erasure,
+        restriction, portability, and objection in respect of personal data held
+        about you. The publisher holds no data about you, so there is nothing to
+        disclose, correct, or erase on request. You can exercise the practical
+        equivalent directly and immediately: the settings page shows everything
+        stored and clears it on demand.
+      </p>
+      <p>
+        Under the California Consumer Privacy Act as amended, the extension does
+        not collect, sell, or share personal information, and there is therefore
+        nothing to opt out of. No financial incentive is offered for data, and no
+        data is used for cross-context behavioural advertising.
+      </p>
+      <p>
+        If you believe your data has been mishandled, you may complain to your
+        national data-protection authority.
+      </p>
+
+      <h2>Children</h2>
+      <p>
+        The extension is a developer tool and is not directed to children. It
+        collects no personal information from anyone, including children under 13,
+        so the verifiable-parental-consent obligations of the Children's Online
+        Privacy Protection Act do not arise.
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        If a future version of the extension changes what is stored or introduces
+        any transmission of data, this policy will be updated and the change
+        described here before that version is published. The date at the top of
+        this page records the current revision.
+      </p>
+    </main>
+  </body>
+</html>

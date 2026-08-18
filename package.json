@@ -1,0 +1,17 @@
+{
+  "name": "cienfuegos-palette",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pick a colour from any page. No site access, no content scripts, no network.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "icons": "node build/make-icons.mjs",
+    "build": "node build/build.mjs",
+    "check": "node --check src/lib/color.js && node --check src/lib/browser.js && node --check src/popup/popup.js && node --check src/options/options.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

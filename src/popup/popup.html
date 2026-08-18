@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CIENFUEGOS Palette</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel" id="panel">
+      <p class="legend" id="legend">CIENFUEGOS Palette</p>
+
+      <!--
+        The primary action leads. Before a reading exists it is the only thing
+        worth doing, so it sits directly under the legend at full width — an
+        actuator bar across the panel, which is how a control earns weight in
+        this world without borders or a card around it. Once a reading exists
+        the measurement outranks it visually on its own: 116px of colour against
+        a single line of type.
+      -->
+      <!--
+        The tooltip host, not the button, carries the hover. A truly `disabled`
+        button emits no pointer events, so a tooltip attached to it would never
+        appear. The button therefore uses aria-disabled and stays focusable —
+        which also means a keyboard user can reach it and be told why it will
+        not work, instead of finding an unreachable dead control.
+      -->
+      <div class="controls controls--lead">
+        <div class="tip-host" id="take-host">
+          <button class="action action--primary" id="take" type="button">
+            Take a reading
+          </button>
+          <span class="tip" id="take-tip" role="tooltip" hidden>
+            Website cannot be read
+          </span>
+        </div>
+      </div>
+
+
+      <!--
+        First run only. A one-line statement of the thing that makes this
+        different, shown until the first reading is taken and then never again.
+        It has no dismiss button on purpose: a control whose only effect is to
+        hide a sentence is a click asked of the user for nothing.
+      -->
+      <p class="lede" id="onboarding" hidden>
+        This reads a single frame of the tab you opened it on. No access to any
+        site, nothing injected into any page, no connection ever opened.
+      </p>
+
+      <!-- The measurement. The only chromatic surface in the product. -->
+      <!--
+        Deliberately NOT aria-live. The readout updates on every pointermove,
+        which fires dozens of times a second; announcing each one makes the
+        panel unusable with a screen reader. Committed readings are announced
+        once, through the status region in the controls.
+      -->
+      <section class="readout" id="readout">
+        <div class="field" id="field" role="img" aria-label="No reading taken">
+          <span class="field-note" id="field-note">no reading</span>
+        </div>
+
+        <dl class="notations" id="notations" hidden>
+          <div class="notation" data-format="hex">
+            <dt>hex</dt>
+            <dd id="v-hex">—</dd>
+          </div>
+          <div class="notation" data-format="rgb">
+            <dt>rgb</dt>
+            <dd id="v-rgb">—</dd>
+          </div>
+          <div class="notation" data-format="hsl">
+            <dt>hsl</dt>
+            <dd id="v-hsl">—</dd>
+          </div>
+          <div class="notation" data-format="oklch">
+            <dt>oklch</dt>
+            <dd id="v-oklch">—</dd>
+          </div>
+        </dl>
+
+        <!--
+          This replaced a Copy button. The button sat above the measurement and
+          scrolled out of view exactly when you wanted it, so the affordance is
+          now a keystroke, stated next to the value it applies to. Enter is
+          handled panel-wide rather than only on the focused capture, because a
+          hint that depends on invisible focus state is a hint that lies.
+        -->
+        <div class="prompt">
+          <p class="prompt-line" id="copy-hint" hidden>
+            Press <kbd class="key">Enter</kbd> to copy colour
+          </p>
+          <span class="feedback" id="feedback" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <!-- The captured frame. Navigated with pointer or arrow keys. -->
+      <section class="stage" id="stage" hidden>
+        <!--
+          role="img" with a described hint, not role="application". The canvas
+          is a picture the user navigates, not an application shell, and
+          role="application" suppresses the screen reader's own navigation for
+          no gain. The instructions below are programmatically associated via
+          aria-describedby rather than merely sitting nearby.
+        -->
+        <canvas
+          id="canvas"
+          class="canvas"
+          tabindex="0"
+          role="img"
+          aria-describedby="hint"
+          aria-label="Captured page. Arrow keys move the crosshair one pixel; the reading is announced when you press Enter."
+        ></canvas>
+        <!--
+          A canvas, not a scaled background image. Magnifying via
+          background-size meant compositing the whole capture at 8x — on a
+          high-DPI screen that is a nine-figure pixel count, rebuilt on every
+          pointer move. This draws only the ~9x9 source region under the
+          crosshair.
+        -->
+        <canvas class="loupe" id="loupe" width="76" height="76" aria-hidden="true"></canvas>
+        <p class="hint" id="hint">
+          Arrow keys move by one pixel, Shift by ten. Enter takes the reading.
+        </p>
+      </section>
+
+      <!--
+        There is no blocked panel any more. An unreadable page is now expressed
+        by the primary action itself going unavailable, with the reason on hover
+        and focus — the state lives on the control it affects rather than as a
+        paragraph competing with the readout for the top of the panel.
+      -->
+
+      <section class="history" id="history" hidden>
+        <h2 class="history-legend">Recent</h2>
+        <ul class="swatches" id="swatches"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

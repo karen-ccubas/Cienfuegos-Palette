@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "CIENFUEGOS Palette",
+  "version": "1.0.0",
+  "description": "Pick a colour from any page. No site access, no content scripts, no network.",
+  "permissions": ["activeTab", "storage"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "CIENFUEGOS Palette — pick a colour"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "Open CIENFUEGOS Palette"
+    }
+  }
+}
